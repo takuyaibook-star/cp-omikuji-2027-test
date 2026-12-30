@@ -84,22 +84,22 @@ function advance(dx=0,dy=0){
 function ring(){
  chime(930,0,.07,.45);chime(595,.082,.065,.32);sprinkle(12);
  mode('ring','からん、からん♪','カラくまちゃんと一緒にお参り。','お参り中…',true);
- for(const [d,v] of [[.14,.085],[.46,.085],[.74,.044],[.98,.022]]){chime(695,d,v,1.19);chime(1054,d+.036,v*.45,.73)}
- later(shake,1280)
+ for(const [d,v] of [[.19,.085],[.64,.085],[1,.044],[1.32,.022]]){chime(695,d,v,1.19);chime(1054,d+.036,v*.45,.73)}
+ later(shake,1840)
 }
 function shake(){
  mode('shaking','しゃかしゃか♪','どの棒が出るかな？','おみくじを引いています',true);
- for(let i=0;i<7;i++)chime(395+60*(i%2),i*.09,.052,.095);
- later(()=>{mode('stick','棒が出たよ！','もうすぐおみくじが届くよ。','おみくじを引いています',true);chime(849,0,.065,.35);
- later(()=>{mode('ready','おみくじが出たよ！','どんな一年になるかな？','おみくじを開きます',true);chime(1490,0,.04,.43);later(openPaper,730)},900)
- },690)
+ if(!motion.matches)[.44,.57,.70,.84,1.01,1.45,1.61,1.78].forEach((d,i)=>chime(395+60*(i%2),d,.052,.095));
+ later(()=>{mode('stick','おっ…！','もうすぐおみくじが届くよ。','おみくじを引いています',true);chime(849,0,.065,.35);
+ later(()=>{mode('ready','おみくじが出たよ！','どんな一年になるかな？','おみくじを開きます',true);chime(1490,0,.04,.43);later(openPaper,1680)},1330)
+ },2200)
 }
 function openPaper(){
  mode('opening','どんな一年になるかな？','　','開いています…',true);
  const s=roll(state.misses);later(()=>{phase='result';busy=false;paper.hidden=true;
  $('#pity').disabled=$('#reset').disabled=draw.disabled=false;display(s);card.classList.add('reveal');window.scrollTo(0,0);
  chime(1110,0,.05,.95);if(!s.rank){chime(1672,.09,.04,1.6);chime(2190,.18,.024,1.1)}
- },340)
+ },680)
 }
 function cancel(){
  if(!drag)return;
