@@ -125,11 +125,11 @@ article:not(.idle):not(.result) #msg{min-height:1.6em}
 @keyframes dawn{from{opacity:0}}
 @keyframes sunturn{to{transform:rotate(360deg)}}
 @keyframes twinkle{from{transform:translateY(5px) scale(.32);opacity:.35}to{transform:translateY(-12px) scale(1);opacity:1}}
-#reading{display:grid;grid-template-columns:4.5em 1fr;align-items:stretch;margin:16px 0;background:#fffdf4;border:3px double #bf453a;color:#572e29;font:600 14px/1.65 "Hiragino Mincho ProN","Yu Mincho",serif}
-#reading dt,#reading dd{margin:0;border-top:1px solid #e9c3a9;display:flex;align-items:center}
-#reading dt:first-of-type,#reading dd:first-of-type{border-top:none}
-#reading dt{justify-content:center;color:#ae2923;letter-spacing:.1em;background:#fff3df;border-right:1px solid #e9c3a9;font-weight:900}
-#reading dd{text-align:left;padding:9px 10px;line-break:strict}
+ :is(#reading,#pastReading){display:grid;grid-template-columns:4.5em 1fr;align-items:stretch;margin:16px 0;background:#fffdf4;border:3px double #bf453a;color:#572e29;font:600 14px/1.65 "Hiragino Mincho ProN","Yu Mincho",serif}
+ :is(#reading,#pastReading) dt, :is(#reading,#pastReading) dd{margin:0;border-top:1px solid #e9c3a9;display:flex;align-items:center}
+ :is(#reading,#pastReading) dt:first-of-type, :is(#reading,#pastReading) dd:first-of-type{border-top:none}
+ :is(#reading,#pastReading) dt{justify-content:center;color:#ae2923;letter-spacing:.1em;background:#fff3df;border-right:1px solid #e9c3a9;font-weight:900}
+ :is(#reading,#pastReading) dd{text-align:left;padding:9px 10px;line-break:strict}
 .result section{display:flex;flex-direction:column}
 .result #view{order:-1}
 #choices{display:none;gap:9px}
@@ -153,6 +153,27 @@ article:not(.idle):not(.result) #msg{min-height:1.6em}
 .rainbow #aura i:after{content:'✦';position:absolute;top:98%;left:-38%;font-size:.52em;color:#fffbd4}
 .rainbow #paper{filter:drop-shadow(0 0 12px #fff)}
 @media(prefers-reduced-motion:reduce){.toss #coin{opacity:0}}
+#bonk{position:absolute;opacity:0;pointer-events:none;left:11%;width:70%;bottom:96%;overflow:visible;transform-origin:50% 90%}
+#boardShot{display:block;width:fit-content;margin:6px auto 0;padding:9px 14px;color:#943d3b;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+#historyButton{border:1px solid #edac90;background:#fffaf3;border-radius:24px;color:#9c3c36;margin-top:14px;padding:9px 21px;box-shadow:0 2px #ecb196}
+#book{width:min(94vw,384px);max-height:90svh;background:#fffaf1;color:#753730;border:3px solid white;border-radius:24px;box-shadow:0 12px 36px #6e2f2444;overscroll-behavior:contain}
+#book::backdrop{background:#37172e9e;backdrop-filter:blur(5px)}
+#book .bookHead{position:sticky;top:0;z-index:1;padding:13px 0 10px;background:#fff2dc;border-bottom:1px solid #f2cf9e}
+#book h2{font:900 21px/1.5 "Hiragino Mincho ProN",serif;margin:0;color:#ac2725}
+#book small{font:600 11px/1.7 sans-serif;color:#965934}
+#book button{color:#a53031;font:700 14px/1.5 sans-serif}
+#book .bookHead button{position:absolute;right:7px;top:10px;font-size:22px;padding:5px 11px}
+#bookList,#bookDetail{padding:12px 14px}
+#book .entry{display:grid;width:100%;grid-template-columns:58px 1fr 12px;gap:10px;align-items:center;text-align:left;background:white;border:1px solid #f1d3bb;border-radius:13px;margin:7px 0;padding:9px}
+#book .entry b{padding:10px 0;border:3px double #d58268;color:#b82929;text-align:center;background:#fff8ef;font:900 17px/1.4 "Hiragino Mincho ProN",serif}
+#book .entry.winMark b{background:#ae2027;color:#fff2ad;border-color:#ebc156}
+#book .entry span{min-width:0;display:grid;gap:3px}
+#book .entry span span{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#603b3e}
+#bookDetail h3{font:900 34px/1.4 "Hiragino Mincho ProN",serif;margin:8px 0;color:#b92028}
+#book #bookSong{font-size:16px;background:#ffe8e4;color:#882b42;padding:11px;border-radius:12px}
+#book #pages{display:flex;justify-content:space-between;align-items:center}
+#book #backList{background:#b72a32;border-radius:20px;color:white;padding:8px 24px}
+#storageNote{color:#a32c31;font-size:12px}
 </style></head><body><main>
 <div class="brand">カラパレ<b>☆</b>ドロップ<small>テスト版</small><button id="sound">音 ON</button></div>
 <article>
@@ -179,7 +200,10 @@ article:not(.idle):not(.result) #msg{min-height:1.6em}
 <path d="M23 49Q27 39 39 36" fill="none" stroke="#fffde5" stroke-linecap="round" stroke-width="5"/>
 <g fill="url(#silk)" stroke="#8f260e"><path d="M50 24C14 -5 11 40 50 26C89 40 86 -5 50 24Z"/><circle cx="50" cy="24" r="6" fill="url(#brass)"/></g>
 </svg></div>
-<div id="bear"><img src="miko.png" alt="カラくまちゃん"><img id="bow" src="bow.png" alt=""></div>
+<div id="bear"><img src="miko.png" alt="カラくまちゃん"><img id="bow" src="bow.png" alt=""><svg id="bonk" viewBox="0 0 80 46" aria-hidden="true">
+ <g stroke-linecap="round" fill="none"><path id="rays" d="M17 34L4 29 M23 20L16 10 M58 21L66 9 M64 34L76 29" stroke="#fff" stroke-width="7"/>
+ <path d="M17 34L4 29 M23 20L16 10 M58 21L66 9 M64 34L76 29" stroke="#ffba20" stroke-width="3.5"/></g>
+</svg></div>
 <div id="box"><img src="offering.png" alt="パレットの賽銭箱"><div id="slots"></div></div>
 <button id="coin" aria-label="コインを上に弾く"></button><div id="guide"><span></span></div>
 <div id="arrow" aria-hidden="true"></div>
@@ -211,5 +235,17 @@ article:not(.idle):not(.result) #msg{min-height:1.6em}
 <nav id="tickets" aria-label="5枚の結果" hidden></nav><header><img id="award" src="sample.png" alt="大吉"><div class="label">✦　新春おみくじ 2027　✦</div><h1>今年の運だめし</h1><div id="art"><i>✦</i><i>✦</i><img src="sheep.png" alt="ひつじのカラくまちゃんと門松"></div></header>
 <section><div aria-live="polite"><h2>大吉で限定壁紙をゲット！</h2><p id="msg">今年のあなたへのメッセージと、<br>おすすめの一曲をお届けするよ。</p><dl id="reading" aria-label="今年の運勢" hidden></dl><div id="song" hidden>あなたが正月に聴くべき曲は？<strong></strong></div></div>
 <button id="view" hidden class="cta gold">壁紙を見る</button><div id="meter"></div><div id="dots" aria-hidden="true"></div><div id="choices"><button class="cta" id="one">おみくじを引く</button><button class="cta gold" id="five">5枚引く</button></div><button id="draw" class="cta">お賽銭を投げる（無料）</button></section></article>
-<footer>コイン消費なし ・ 大吉10％ ・ 15回目で大吉確定<details><summary>テスト設定</summary><div style="display:flex;justify-content:center;align-items:center;gap:4px">見守りアイコン<button id="flat"><img src="flat.png" width="54" style="vertical-align:middle"> 2D</button><button id="sheep"><img src="sheep.png" width="54" style="vertical-align:middle"> 3D</button></div>大吉は10％。14回連続で出なければ次は必ず大吉！<br>コイン消費・本番への特典付与はありません。<br><button id="pity">次を15回目にする</button>　<button id="reset">最初から試す</button><br><span id="note" role="status"></span></details></footer></main>
-<dialog><img src="sample.png" alt="未年の大吉限定壁紙 サンプル"><button id="close">おみくじに戻る</button></dialog><script src="swipe.js?v=five9"></script></body></html>
+<button id="historyButton">おみくじコレクション　›</button>
+<a id="boardShot" href="daikichi-game.png" target="_blank" rel="noopener">大吉壁紙のプレイ画像を見る ↗</a>
+<div id="storageNote" role="status"></div>
+<dialog id="book" aria-labelledby="bookTitle">
+ <div class="bookHead"><small>カラパレ神社　✦　令和九年</small><h2 id="bookTitle">おみくじコレクション</h2><button id="bookClose" aria-label="閉じる">×</button></div>
+ <div id="bookList"><small id="total"></small><div id="entries"></div>
+ <div id="pages" hidden><button id="newer">‹ 新しい分</button><span id="pageNumber"></span><button id="older">古い分 ›</button></div>
+ <small>このブラウザに保存したテスト履歴です</small></div>
+ <div id="bookDetail" hidden><small id="pastDate"></small><h3></h3><p id="pastMessage"></p>
+ <dl id="pastReading"></dl><small>あなたが正月に聴くべき曲は？</small><p id="bookSong"></p>
+ <button id="backList">一覧に戻る</button></div>
+</dialog>
+<footer>コイン消費なし ・ 大吉5％ ・ 15回目で大吉確定<details><summary>テスト設定</summary><div style="display:flex;justify-content:center;align-items:center;gap:4px">見守りアイコン<button id="flat"><img src="flat.png" width="54" style="vertical-align:middle"> 2D</button><button id="sheep"><img src="sheep.png" width="54" style="vertical-align:middle"> 3D</button></div>大吉は5％。14回連続で出なければ次は必ず大吉！<br>コイン消費・本番への特典付与はありません。<br><button id="pity">次を15回目にする</button>　<button id="reset">最初から試す</button><br><span id="note" role="status"></span></details></footer></main>
+<dialog id="wallpaper"><img src="sample.png" alt="未年の大吉限定壁紙 サンプル"><button id="close">おみくじに戻る</button></dialog><script src="swipe.js?v=rate5"></script></body></html>

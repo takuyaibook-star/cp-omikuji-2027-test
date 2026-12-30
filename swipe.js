@@ -34,8 +34,7 @@ const readings=[
   ['昔の思い込みを手放せば、身近な人の魅力に気づく。','机の上を整えると、止まっていた仕事に道が開く。','引き出しの奥に福あり。しまい込んだ商品券を探してみよう。','予定をひとつ減らして、自分のための時間をつくろう。','チケットの半券に思い出あり。あの日の一曲をもう一度。']
  ]
 ];
-function renderReading(s){
- const list=document.querySelector('#reading');
+function renderReading(s,list=document.querySelector('#reading')){
  list.replaceChildren();
  list.hidden=s.rank===undefined;
  if(list.hidden)return;
@@ -47,7 +46,7 @@ function renderReading(s){
 }
 const songs='大好きなこの街で|カラフルパレット|カレン|夏・海・恋|エール|あなたと約束|きみと声あわせれば|にじ|パレード|ともだちになるために|はじめの一歩|世界中のこどもたちが|夢花火|パラダイス☆パラダイム|HAPPY WEATHER|ありのままのきみでいい|サヨナラ|プラスマイナス|あしたも、その先も。|ありがとう〜100万回の約束〜|いつかの涙|SA・MU・RAI|キラキラキラリ|生きてるだけで幸せって言える日がやってくるからな|大丈夫|握手をしようよ|哀セレナーデ|あんたなんか大嫌い|ただいま、おかえり|ららばい|うたかたの街|江ノ電ものがたり|終電車|恋のマトリョシカ|月が綺麗だね|ギフト|恋文|Call my name|Best Friend|Massachusetts|Crush on you|Jewelry|花になれ|夕焼け蜃気楼|愛さずいれるはずがない|もしもしふるさと|カナシミプロローグ|あなたにマティーニ|DNA'.split('|');
 function roll(misses,rng=Math.random){
- const n=rng(),rank=misses===14||n<.1?0:n<.3?1:n<.6?2:n<.85?3:4;
+ const n=rng(),rank=misses===14||n<.05?0:n<.3?1:n<.6?2:n<.85?3:4;
  return {rank,misses:rank===0?0:misses+1,forced:misses===14,msg:1+Math.floor(rng()*3),song:Math.floor(rng()*songs.length)};
 }
 function showChance(rank,rng=Math.random){
@@ -171,7 +170,7 @@ function mode(name,title,msg,button,lock=false){
  coin.disabled=name!=='idle';tube.hidden=!['shaking','stick'].includes(name);
  guide.textContent=tips[name]||'';
  $('h2').textContent=title;$('#msg').textContent=msg;draw.disabled=lock;draw.textContent=button;
- $('#pity').disabled=$('#reset').disabled=lock;
+ $('#historyButton').disabled=$('#pity').disabled=$('#reset').disabled=lock;
 }
 function scene(name){
  mode(name,'新春おみくじ 2027','','',true);
@@ -193,9 +192,47 @@ function choose(n){
  cancel();display({misses});mode('idle','新春おみくじ 2027',n===5?'5枚まとめて上にスワイプしてね。':'左下のコインを上にスワイプしてね。','ボタンで投げる（無料）');window.scrollTo(0,0);
 }
 function later(fn,ms){setTimeout(fn,motion.matches?60:ms)}
+// One independent visual roll per throw. Never use the fortune RNG here.
+function rareBounce(){
+ return !motion.matches && crypto.getRandomValues(new Uint32Array(1))[0] < 0x100000000*.05;
+}
+function bankShot(piece,r,slots,dx,dy,delay){
+ const bear=$('#bear'),b=bear.getBoundingClientRect(),w=stage.clientWidth;
+ const cx=r.left+r.width/2,cy=r.top+r.height/2;
+ const rim=[slots.right-cx,slots.top-cy-w*.029];
+ const head=[b.left+b.width*.52-cx,b.top+b.height*.023-cy-w*.039];
+ const end=[slots.left+slots.width*.52-cx,slots.top+slots.height*.55-cy];
+ const frames=[];
+ // Piecewise ballistic arcs, with a velocity change at each impact.
+ function arc(from,to,ms,duration,lift,spin,turns,size,target,finish=false){
+  for(let j=ms?1:0;j<=30;j++){
+   const t=j/30,u=1-t;
+   const x=from[0]*u+to[0]*t,y=from[1]*u+to[1]*t-4*lift*t*u;
+   const scale=size*u+target*t+.10*t*u;
+   frames.push({offset:(ms+duration*t)/1740,transform:'translate('+x+'px,'+y+'px) rotateY('+(spin+turns*t)+'deg) scale('+scale+')',opacity:finish?Math.min(1,9*u):1});
+  }
+ }
+ arc([dx,dy],rim,0,720,w*.22+Math.abs(dy-rim[1])*.24,0,1080,1,.42);
+ arc(rim,head,720,500,w*.169,1080,360,.42,.46);
+ arc(head,end,1220,520,w*.124,1440,-360,.46,.28,true);
+ piece.animate(frames,{duration:1740,delay,fill:'both'});
+ const impact=delay+1220;
+ // Brief blink and three little spark lines, anchored to the palette.
+ const blink={duration:180,delay:impact};
+ $('#bow').animate([{visibility:'visible'},{visibility:'visible'}],blink);
+ $('#bear img:first-child').animate([{visibility:'hidden'},{visibility:'hidden'}],blink);
+ bear.animate([{transform:'translateY(0)'},{transform:'translateY(4%)',offset:.19},{transform:'translateY(-1.5%)',offset:.58},{transform:'translateY(0)'}],{duration:360,delay:impact,easing:'ease-out'});
+ $('#bonk').animate([{opacity:0,transform:'scale(.4)'},{opacity:1,transform:'scale(1)',offset:.19},{opacity:1,offset:.49},{opacity:0,transform:'scale(1.28)'}],{duration:300,delay:impact});
+ const tap=impact/1000;
+ wood((delay+720)/1000,410,.095);
+ hit(tap,845,.115,.23);hit(tap,1268,.063,.18);hit(tap,3700,.054,.065,1.8);
+ hit(tap+.06,2120,.027,.36);
+}
 function fly(dx,dy){
+ const bounce=rareBounce();
  Array.from(coin.children).forEach((piece,i)=>{
  const r=piece.getBoundingClientRect(),s=$('#slots').getBoundingClientRect();
+ if(bounce&&i===count-1){bankShot(piece,r,s,dx,dy,i*70);return}
  const x=s.left+s.width/2-r.left-r.width/2,y=s.top+s.height/2-r.top-r.height/2;
  const lift=Math.min(y,dy)-stage.clientWidth*.29;
  const frames=Array.from({length:37},(_,i)=>{
@@ -204,6 +241,7 @@ function fly(dx,dy){
  });
  if(!motion.matches)piece.animate(frames,{duration:720,delay:i*70,fill:'both'});
  });
+ return (bounce?1740:720)+(count-1)*70;
 }
 function advance(dx=0,dy=0){
  if(busy||drag)return;
@@ -211,7 +249,7 @@ function advance(dx=0,dy=0){
  audio();
  if(phase==='idle'){
   scene('toss');
-  fly(dx,dy);hit(0,1320,.074,.35,.75);chime(1980,.015,.029,.37);later(ring,720+(count-1)*70)
+  const flight=fly(dx,dy);hit(0,1320,.074,.35,.75);chime(1980,.015,.029,.37);later(ring,flight)
  }
 }
 function ring(){
@@ -244,7 +282,8 @@ function shake(){
 }
 function openPaper(tickets){
  later(()=>{phase='result';busy=false;paper.hidden=true;
- $('#pity').disabled=$('#reset').disabled=draw.disabled=false;
+ $('#historyButton').disabled=$('#pity').disabled=$('#reset').disabled=draw.disabled=false;
+ remember(tickets);
  const best=tickets.findIndex(t=>t.rank===0);
  if(tickets.length===1)display(tickets[0]);else selectTicket(tickets,Math.max(0,best));
  card.classList.add('reveal');window.scrollTo(0,0);
@@ -290,6 +329,84 @@ window.addEventListener('blur',cancel);document.addEventListener('visibilitychan
 $('#one').onclick=()=>choose(1);$('#five').onclick=()=>choose(5);
 draw.onclick=()=>advance();
 $('#reset').onclick=()=>start(0);$('#pity').onclick=()=>start(14);
-$('#view').onclick=()=>$('dialog').showModal();$('#close').onclick=()=>$('dialog').close();
+$('#view').onclick=()=>$('#wallpaper').showModal();$('#close').onclick=()=>$('#wallpaper').close();
 for(const id of ['sheep','flat'])$('#'+id).onclick=()=>{for(const i of document.querySelectorAll('#art img'))i.src=id+'.png';$('#note').textContent='結果画面の見守りを'+(id==='flat'?'2D':'3D')+'にしました';if(state.rank!==0)window.scrollTo(0,0)};
+// Test only: separate per-origin IndexedDB. Never import trial data into real rewards.
+// Keep this edition's rank/message/song IDs stable. No writes on viewing or reload.
+let database, lastWrite=Promise.resolve(), page=0, listScroll=0;
+const book=$('#book'), pageSize=10;
+const jst=new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+function historyStore(){
+ if(!database)database=new Promise((resolve,reject)=>{
+  const request=indexedDB.open('cp-omikuji-preview-history-2027-v1',1);
+  request.onupgradeneeded=()=>request.result.createObjectStore('tickets',{autoIncrement:true});
+  request.onerror=()=>reject(request.error);
+  request.onsuccess=()=>resolve(request.result);
+ }).catch(error=>{database=null;throw error});
+ return database;
+}
+function remember(tickets){
+ const stamp=Date.now();
+ lastWrite=historyStore().then(db=>new Promise((resolve,reject)=>{
+  const tx=db.transaction('tickets','readwrite');
+  tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error);
+  const store=tx.objectStore('tickets');
+  tickets.forEach(({rank,msg,song,forced},i)=>store.add({stamp,rank,msg,song,forced,slot:i+1,count:tickets.length}));
+ })).catch(()=>{$('#storageNote').textContent='この回の履歴を保存できませんでした。'});
+}
+function readPage(db){
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction('tickets'),store=tx.objectStore('tickets'),rows=[];
+  const total=store.count(),request=store.openCursor(null,'prev');
+  let skip=page*pageSize;
+  request.onsuccess=()=>{
+   const c=request.result;if(!c)return;
+   if(skip){c.advance(skip);skip=0;return}
+   rows.push(c.value);if(rows.length<pageSize)c.continue();
+  };
+  tx.oncomplete=()=>resolve({rows,total:total.result});
+  tx.onabort=()=>reject(tx.error);
+ });
+}
+function stampLabel(row){
+ return jst.format(row.stamp)+(row.count===5?'　'+row.slot+'枚目 / 5':'');
+}
+function pastTicket(row){
+ listScroll=book.scrollTop;
+ $('#pastDate').textContent=stampLabel(row);
+ $('#bookDetail h3').textContent=fortunes[row.rank][0];
+ $('#pastMessage').textContent=fortunes[row.rank][row.msg];
+ renderReading(row,$('#pastReading'));
+ $('#bookSong').textContent='♫　'+songs[row.song];
+ $('#bookList').hidden=true;$('#bookDetail').hidden=false;
+ book.scrollTop=0;
+}
+async function showHistory(next){
+ page=next;
+ $('#bookList').hidden=false;$('#bookDetail').hidden=true;$('#pages').hidden=true;
+ const entries=$('#entries');entries.replaceChildren();$('#total').textContent='読み込み中…';
+ book.scrollTop=0;
+ try{
+  await lastWrite;
+  const {rows,total}=await readPage(await historyStore());
+  $('#total').textContent=total?'全'+total+'枚　·　新しい順':'まだおみくじを引いていません。';
+  for(const row of rows){
+   const btn=document.createElement('button');
+   btn.className='entry'+(row.rank===0?' winMark':'');
+   btn.innerHTML='<b></b><span><small></small><span></span></span>›';
+   btn.querySelector('b').textContent=fortunes[row.rank][0];
+   btn.querySelector('small').textContent=stampLabel(row);
+   btn.querySelector('span span').textContent='♫ '+songs[row.song];
+   btn.onclick=()=>pastTicket(row);entries.append(btn);
+  }
+  $('#pages').hidden=total<=pageSize;
+  $('#newer').disabled=page===0;$('#older').disabled=(page+1)*pageSize>=total;
+  $('#pageNumber').textContent=(page+1)+' / '+Math.ceil(total/pageSize);
+ }catch{$('#total').textContent='履歴を読み込めませんでした。もう一度開いてください。'}
+}
+$('#historyButton').onclick=()=>{if(!busy&&!drag){book.showModal();showHistory(0)}};
+$('#bookClose').onclick=()=>book.close();
+$('#backList').onclick=()=>{$('#bookDetail').hidden=true;$('#bookList').hidden=false;book.scrollTop=listScroll};
+$('#older').onclick=()=>showHistory(page+1);
+$('#newer').onclick=()=>showHistory(page-1);
 if(state.rank===undefined)start(state.misses);else{display(state);phase='result'}
