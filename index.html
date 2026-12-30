@@ -32,39 +32,126 @@ body{background:radial-gradient(ellipse at top,#fff0d9,transparent 64%),linear-g
 @keyframes rise{0%{transform:translateY(40cqw) scale(.1);opacity:0}70%{transform:translateY(-4cqw) rotate(-7deg) scale(1.07)}}
 @keyframes open{to{transform:rotate(0) scaleX(3.4) scaleY(2);opacity:0}}
 @keyframes hint{50%{filter:drop-shadow(0 0 10px #fff699)}}
-.toss #coin{animation:toss .84s linear forwards}.wait #bell{animation:hint 1s infinite}.ring #bell{animation:ring 1.22s ease-in-out}.ring #bear{animation:bow 1.1s}.ready #paper{animation:rise .58s ease-out}.opening #paper{animation:open .33s forwards}
+.toss #coin{animation:toss .84s linear forwards}.ring #bell{animation:ring 1.22s ease-in-out}.ring #bear{animation:bow 1.1s}.ready #paper{animation:rise .58s ease-out}.opening #paper{animation:open .33s forwards}
 .result #stage,article:not(.result) header{display:none}
 article:not(.result) h2{margin:8px 0 1px;font-size:18px}article:not(.result) p{font-size:13px;margin:0}#meter{margin:8px 0 0}footer{margin-top:10px}details{margin-top:7px}summary{cursor:pointer}
 @media(max-height:735px){#stage{aspect-ratio:1;background-size:cover;background-position:50% 53%}#bell{width:18%;left:41%}#paper{font-size:6.4cqw}#bear{width:26%}#sign{top:8%}#plank{font-size:4.5cqw}}
-.brand{white-space:nowrap;font-size:clamp(13px,4.3vw,17px)}@media(max-width:355px){.brand small{margin-left:4px;padding:3px 5px;font-size:10px}#sound{padding:5px 7px;font-size:11px}}#stage{background-color:#ffe8de}#bear{width:32%;bottom:7%;right:.2%;transform:rotate(0);z-index:1}.notes{position:absolute;left:21.8%;top:42%;transform:translate(-50%,-50%);color:#d44248;font:900 6.5cqw Georgia}.notes.right{left:78%;color:#237b8e}#plank svg{height:77%}#sign{color:#fff2b1}#sign:after{content:"";position:absolute;bottom:0;left:8%;width:84%;height:3px;background:linear-gradient(90deg,#ff97bf 25%,#ffdd76 25% 50%,#93d5fe 50% 75%,#90dda4 75%);border-radius:9px} @media(max-height:735px){.notes{top:39.5%}} </style></head><body><main>
+.brand{white-space:nowrap;font-size:clamp(13px,4.3vw,17px)}@media(max-width:355px){.brand small{margin-left:4px;padding:3px 5px;font-size:10px}#sound{padding:5px 7px;font-size:11px}}#stage{background-color:#ffe8de}#bear{width:32%;bottom:7%;right:.2%;transform:rotate(0);z-index:1}.notes{position:absolute;left:21.8%;top:42%;transform:translate(-50%,-50%);color:#d44248;font:900 6.5cqw Georgia}.notes.right{left:78%;color:#237b8e}#plank svg{height:77%}#sign{color:#fff2b1}#sign:after{content:"";position:absolute;bottom:0;left:8%;width:84%;height:3px;background:linear-gradient(90deg,#ff97bf 25%,#ffdd76 25% 50%,#93d5fe 50% 75%,#90dda4 75%);border-radius:9px} @media(max-height:735px){.notes{top:39.5%}} #stage{touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#coin,#bell,#tube,#paper{touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent}
+#coin{top:80%;left:4%;width:18%;font-size:10cqw;padding:0;border:3px solid #fff2ab;box-shadow:inset 0 0 0 2px #e49514,0 4px #ae580b,0 7px 6px #75341755,0 0 0 6px #fff9;z-index:2;line-height:1}
+.idle #coin{opacity:1;pointer-events:auto}
+.toss #coin{animation:none}
+#bell{z-index:0}#bell:disabled{cursor:default}
+
+#cord{transform-origin:50px 98px}
+#guide{position:absolute;top:28%;left:50%;transform:translateX(-50%);z-index:5;pointer-events:none;white-space:nowrap;color:#972b2a;font-weight:900;background:#fff9ed;border:2px solid #ffcf6a;padding:4px 14px;border-radius:22px;box-shadow:0 3px 0 #932d1b77;font-size:4.5cqw}
+#arrow{position:absolute;z-index:5;pointer-events:none;filter:drop-shadow(0 2px 2px #63190c88);width:12%;height:14%;display:none}
+#arrow:before,#arrow:after{position:absolute;inset:0;content:'';background:white;clip-path:polygon(50% 0,100% 45%,70% 45%,70% 100%,30% 100%,30% 45%,0 45%)}
+#arrow:after{background:#ff4475;transform:scale(.75,.8)}
+.idle #arrow{display:block;top:63%;left:9%;animation:upward 1s ease-in-out infinite}
+
+
+
+.shake #stage:after,.shaking #stage:after,.stick #stage:after{opacity:1}
+.shake #guide,.shaking #guide,.stick #guide,.ready #guide,.opening #guide{top:8%}
+#tube{position:absolute;z-index:3;width:45%;top:12%;left:27.5%;padding:0;filter:drop-shadow(2px 8px 5px #43120966);transform-origin:50% 65%}
+#tube svg{display:block;width:100%;pointer-events:none}
+#stick{transform:translateY(97px)}
+
+.shaking #tube{animation:rattle .17s ease-in-out 4}
+.stick #stick{transform:translateY(0);transition:transform .48s cubic-bezier(.2,.9,.35,1.23)}
+.stick #tube{transform:rotate(9deg);transition:transform .3s}
+
+#stage.grab #arrow,#stage.grab #tube:after{display:none}
+#stage.grab #coin,#stage.grab #tube,#stage.grab #bell{animation:none;cursor:grabbing}
+@keyframes upward{0%,100%{transform:translateY(3px) rotate(12deg)}50%{transform:translateY(-9px) rotate(12deg)}}
+@keyframes downward{0%,100%{transform:rotate(180deg)}50%{transform:translateY(12px) rotate(180deg)}}
+@keyframes inward{0%,100%{transform:rotate(90deg)}50%{transform:translateX(8px) rotate(90deg)}}
+@keyframes wobble{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes rattle{0%,100%{transform:rotate(-13deg) translateX(-5%)}50%{transform:rotate(13deg) translateX(5%)}}
+@media(max-height:735px){#tube{width:38%;left:31%;top:12%}#guide{top:25%;font-size:4cqw}#coin{top:78%}.idle #arrow{top:61%}}
+@media(prefers-reduced-motion:reduce){#stick{transition:none}}
+
+#box{height:auto;width:46%;left:26.5%;top:auto;bottom:6%;line-height:0}#box img{width:100%}
+#slots{inset:6% 10% auto;width:80%;height:18%;visibility:hidden}
+#bear{bottom:6%;right:-.7%;width:31%;transform:none;z-index:1}
+#bear #bow{position:absolute;inset:auto 0 0;visibility:hidden}
+.ring #bear{animation:none}
+.ring #bear #bow{animation:prayer 1.22s both}
+.ring #bear img:first-child{animation:standing 1.22s both}
+@keyframes prayer{0%,12%,86%,100%{visibility:hidden}13%,85%{visibility:visible}}
+@keyframes standing{0%,12%,86%,100%{visibility:visible}13%,85%{visibility:hidden}}
+#tube:disabled{opacity:1}
+#tube{filter:drop-shadow(0 6px 7px #45100077)}
+
+
+
+.grab #tube:before{display:none}
+#tube svg{overflow:visible}
+.stick #tube{top:17%}
+@media(max-height:735px){#box{bottom:4%}#bear{width:28%;right:0;bottom:5%}}
+#bell,#tube,#paper{pointer-events:none;touch-action:auto}
+#bell{top:36%;width:20%;left:40%}
+@media(max-height:735px){#bell{width:17%;left:41.5%;top:35%}}
+#paper{text-align:center}
+.shaking #tube,.stick #tube{top:16%}
+</style></head><body><main>
 <div class="brand">カラパレ<b>☆</b>ドロップ<small>テスト版</small><button id="sound">音 ON</button></div>
 <article>
 <div id="stage">
 <div id="sign">カラパレ神社</div>
 <div class="notes">♪</div><div class="notes right">♫</div><div id="snow"></div>
-<button id="bell" aria-label="鈴を鳴らす" disabled>
-<svg viewBox="0 0 100 250" aria-hidden="true">
+<div id="bell" aria-hidden="true">
+<svg viewBox="0 0 100 250">
 <defs>
-<radialGradient id="brass" cx=".33" cy=".27" r=".76"><stop stop-color="#fffbd0"/><stop offset=".32" stop-color="#ffe474"/><stop offset=".68" stop-color="#f5a621"/><stop offset=".86" stop-color="#b75b0d"/><stop offset="1" stop-color="#ffcd47"/></radialGradient>
-<linearGradient id="rim"><stop stop-color="#bd5816"/><stop offset=".28" stop-color="#fff39b"/><stop offset=".62" stop-color="#ffb623"/><stop offset="1" stop-color="#a54c0a"/></linearGradient>
-<pattern id="rope" width="20" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(33)"><rect width="20" height="28" fill="#fff5dc"/><rect width="20" height="14" fill="#ed3021"/></pattern>
-<linearGradient id="shade"><stop stop-color="#702111" stop-opacity=".65"/><stop offset=".37" stop-color="white" stop-opacity=".25"/><stop offset="1" stop-color="#4a0c00" stop-opacity=".65"/></linearGradient>
+<radialGradient id="brass" cx=".36" cy=".28" r=".76"><stop stop-color="#fffddd"/><stop offset=".24" stop-color="#ffe179"/><stop offset=".49" stop-color="#eda02d"/><stop offset=".76" stop-color="#a0470c"/><stop offset=".91" stop-color="#ffbf41"/><stop offset="1" stop-color="#a35112"/></radialGradient>
+<linearGradient id="rim"><stop stop-color="#8c3e0b"/><stop offset=".12" stop-color="#e9911b"/><stop offset=".29" stop-color="#fff4aa"/><stop offset=".5" stop-color="#ffbd35"/><stop offset=".78" stop-color="#c36712"/><stop offset=".94" stop-color="#ffcd54"/><stop offset="1" stop-color="#94400b"/></linearGradient>
+<linearGradient id="silk"><stop stop-color="#8a1608"/><stop offset=".44" stop-color="#ff5841"/><stop offset=".7" stop-color="#dc220d"/><stop offset="1" stop-color="#6b1006"/></linearGradient>
+<linearGradient id="cream"><stop stop-color="#a96434"/><stop offset=".38" stop-color="#fffde4"/><stop offset=".7" stop-color="#ffe5b9"/><stop offset="1" stop-color="#a96745"/></linearGradient>
 </defs>
-<path d="M50 1v26" stroke="url(#rim)" stroke-width="14"/><circle cx="50" cy="18" r="11" stroke="#ffbc36" stroke-width="7" fill="none"/>
-<circle cx="50" cy="66" r="41" fill="url(#brass)" stroke="#9f430b" stroke-width="2"/>
-<path d="M10 64Q50 78 90 64" fill="none" stroke="#9e4912" stroke-width="10" stroke-linecap="round"/><path d="M10 62Q50 76 90 62" fill="none" stroke="url(#rim)" stroke-width="8" stroke-linecap="round"/>
-<path d="M29 86Q50 103 71 86" fill="none" stroke="#62270d" stroke-width="5"/><g fill="#62270d"><circle cx="29" cy="86" r="6"/><circle cx="71" cy="86" r="6"/></g>
-<ellipse cx="32" cy="42" rx="12" ry="5" fill="white" opacity=".85" transform="rotate(-38 32 42)"/>
-<rect x="39" y="98" width="22" height="101" rx="9" fill="url(#rope)"/><rect x="39" y="98" width="22" height="101" rx="9" fill="url(#shade)"/>
-<path d="M40 197L28 237Q50 246 72 237L60 197Z" fill="url(#rim)"/><rect x="34" y="188" width="32" height="16" rx="6" fill="url(#brass)"/>
-</svg></button>
-<div id="bear"><img src="miko.png" alt="カラくまちゃん"></div>
-<div id="box"><div id="slots"></div><div id="plank"><svg width="44%" viewBox="0 0 90 48"><path fill="#733722" stroke="#ffdb78" stroke-width="3" d="M4 23 C4 0 55 -5 76 11 Q96 28 75 38 Q67 42 64 31 Q60 29 54 37 C38 51 4 46 4 23Z"/><circle cx="23" cy="16" r="8" fill="#ffc4d7"/><circle cx="30" cy="32" r="5" fill="#ffe999"/><circle cx="46" cy="31" r="5" fill="#8ad5fa"/><circle cx="73" cy="24" r="5" fill="#b8e792"/></svg></div></div>
-<div id="coin">★</div><div id="burst"></div>
-<button id="paper" hidden aria-label="おみくじを開く"><span>✿</span>お<br>み<br>く<br>じ<span>❀</span></button>
+<path d="M50 0v25" stroke="url(#rim)" stroke-width="10"/><ellipse cx="50" cy="23" rx="10" ry="13" stroke="url(#rim)" stroke-width="7" fill="none"/>
+<g id="cord"><path d="M40 91q-5 5 0 15l20 10q5-8 0-15Z" fill="url(#silk)" stroke="#7a371c" stroke-width=".7"/><path d="M40 105q-5 5 0 15l20 10q5-8 0-15Z" fill="url(#cream)" stroke="#7a371c" stroke-width=".7"/><path d="M40 119q-5 5 0 15l20 10q5-8 0-15Z" fill="url(#silk)" stroke="#7a371c" stroke-width=".7"/><path d="M40 133q-5 5 0 15l20 10q5-8 0-15Z" fill="url(#cream)" stroke="#7a371c" stroke-width=".7"/><path d="M40 147q-5 5 0 15l20 10q5-8 0-15Z" fill="url(#silk)" stroke="#7a371c" stroke-width=".7"/><path d="M40 161q-5 5 0 15l20 10q5-8 0-15Z" fill="url(#cream)" stroke="#7a371c" stroke-width=".7"/><path d="M40 175q-5 5 0 15l20 10q5-8 0-15Z" fill="url(#silk)" stroke="#7a371c" stroke-width=".7"/><path d="M40 189q-5 5 0 15l20 10q5-8 0-15Z" fill="url(#cream)" stroke="#7a371c" stroke-width=".7"/>
+<path d="M40 197Q39 218 31 237Q50 244 69 237Q61 218 60 197Z" fill="url(#silk)"/>
+<path d="M44 204L39 238M50 205V240M56 204L61 238" stroke="#ffbf68" opacity=".7"/>
+<rect x="36" y="192" width="28" height="14" rx="4" fill="url(#rim)"/></g>
+<circle cx="50" cy="63" r="36" fill="url(#brass)" stroke="#8c3609" stroke-width="1.3"/>
+<path d="M16 64Q50 74 84 64" fill="none" stroke="#803605" stroke-width="10" stroke-linecap="round"/><path d="M16 62Q50 72 84 62" fill="none" stroke="url(#rim)" stroke-width="8" stroke-linecap="round"/>
+<path d="M16 60Q50 70 84 60" stroke="#fff6b6" fill="none" opacity=".8"/>
+<path d="M48 80v18" stroke="#672607" stroke-width="4"/><circle cx="48" cy="80" r="5" fill="#572007" stroke="#f7b035"/>
+<path d="M23 49Q27 39 39 36" fill="none" stroke="#fffde5" stroke-linecap="round" stroke-width="5"/>
+<g fill="url(#silk)" stroke="#8f260e"><path d="M50 24C14 -5 11 40 50 26C89 40 86 -5 50 24Z"/><circle cx="50" cy="24" r="6" fill="url(#brass)"/></g>
+</svg></div>
+<div id="bear"><img src="miko.png" alt="カラくまちゃん"><img id="bow" src="bow.png" alt=""></div>
+<div id="box"><img src="offering.png" alt="パレットの賽銭箱"><div id="slots"></div></div>
+<button id="coin" aria-label="コインを上に弾く">★</button><div id="guide"><span></span></div>
+<div id="arrow" aria-hidden="true"></div>
+<div id="tube" aria-hidden="true" hidden>
+<svg viewBox="0 0 160 310" aria-hidden="true">
+<defs>
+<linearGradient id="wood"><stop stop-color="#742206"/><stop offset=".09" stop-color="#b44a0d"/><stop offset=".24" stop-color="#ef9221"/><stop offset=".26" stop-color="#ffb536"/><stop offset=".42" stop-color="#ffd67b"/><stop offset=".7" stop-color="#f5a129"/><stop offset=".74" stop-color="#c2620d"/><stop offset=".94" stop-color="#873408"/><stop offset="1" stop-color="#b24a0a"/></linearGradient>
+<linearGradient id="band"><stop stop-color="#621811"/><stop offset=".2" stop-color="#c42814"/><stop offset=".35" stop-color="#ff6950"/><stop offset=".7" stop-color="#c52215"/><stop offset="1" stop-color="#741d0e"/></linearGradient>
+<pattern id="grain" width="160" height="52" patternUnits="userSpaceOnUse"><path d="M5 5Q45 15 80 5T155 7M6 19Q35 23 79 15T155 20M8 28Q35 36 89 23T153 26M6 45Q43 47 72 38T153 41" stroke="#8c380c" stroke-width="1.3" opacity=".29" fill="none"/></pattern>
+</defs>
+<g stroke="#80320c" stroke-width="2" stroke-linejoin="round">
+<path id="bodyWood" d="M8 109H152V276L119 301H41L8 276Z" fill="url(#wood)"/>
+<path d="M8 109H152V276L119 301H41L8 276Z" fill="url(#grain)"/>
+<path d="M43 130V290M117 130V290" stroke="#ffdf78"/>
+<path d="M5 267L40 289H120L155 267V282L120 305H40L5 282Z M5 98L40 120H120L155 98V114L120 138H40L5 114Z" fill="url(#band)"/>
+<path d="M5 99L40 76H120L155 99L120 125H40Z" fill="url(#rim)"/>
+<path d="M14 99L43 80H117L146 99L117 120H43Z" fill="#ffca66"/>
+<path d="M6 269L40 291H120L154 269M6 112L40 136H120L154 112" stroke="#ffce65" fill="none"/>
+<ellipse cx="106" cy="100" rx="14" ry="7" fill="#4a200e" stroke="#b76c20"/>
+<g transform="translate(41 130)"><rect x="-7" y="-9" width="14" height="18" rx="3" fill="url(#rim)" stroke-width="1"/><circle r="4" fill="url(#brass)" stroke-width=".7"/></g><g transform="translate(41 297)"><rect x="-7" y="-9" width="14" height="18" rx="3" fill="url(#rim)" stroke-width="1"/><circle r="4" fill="url(#brass)" stroke-width=".7"/></g><g transform="translate(119 130)"><rect x="-7" y="-9" width="14" height="18" rx="3" fill="url(#rim)" stroke-width="1"/><circle r="4" fill="url(#brass)" stroke-width=".7"/></g><g transform="translate(119 297)"><rect x="-7" y="-9" width="14" height="18" rx="3" fill="url(#rim)" stroke-width="1"/><circle r="4" fill="url(#brass)" stroke-width=".7"/></g>
+</g>
+<defs><clipPath id="stickMask"><rect width="160" height="102"/></clipPath></defs><g clip-path="url(#stickMask)"><g id="stick"><rect x="99" y="6" width="14" height="108" fill="#ffdf8c" rx="5" stroke="#803c13" stroke-width="2"/><rect x="99" y="6" width="14" height="20" fill="#ce2a1a" rx="4"/><path d="M100 29H112" stroke="#fc9e17" stroke-width="4"/></g></g>
+<rect x="50" y="144" width="60" height="139" rx="9" fill="url(#rim)" stroke="#9b4214"/><rect x="54" y="148" width="52" height="131" rx="7" fill="#fff6d9" stroke="#bc3015" stroke-width="2"/>
+<text x="80" y="179" font-size="28" font-weight="900" text-anchor="middle" fill="#822418">お<tspan x="80" dy="30">み</tspan><tspan x="80" dy="30">く</tspan><tspan x="80" dy="30">じ</tspan></text>
+</svg></div>
+<div id="burst"></div>
+<div id="paper" hidden aria-hidden="true"><span>✿</span>お<br>み<br>く<br>じ<span>❀</span></div>
 </div>
 <header><img id="award" src="sample.png" alt="大吉"><div class="label">✦　新春おみくじ 2027　✦</div><h1>今年の運だめし</h1><div id="art"><i>✦</i><i>✦</i><img src="sheep.png" alt="ひつじのカラくまちゃんと門松"></div></header>
 <section><div aria-live="polite"><h2>大吉で限定壁紙をゲット！</h2><p id="msg">今年のあなたへのメッセージと、<br>おすすめの一曲をお届けするよ。</p><div id="song" hidden>あなたが正月に聴くべき曲は？<strong></strong></div></div>
 <button id="view" hidden class="cta gold">壁紙を見る</button><div id="meter"></div><div id="dots" aria-hidden="true"></div><button id="draw" class="cta">お賽銭を投げる（無料）</button></section></article>
 <footer>コイン消費なし ・ 大吉10％ ・ 15回目で大吉確定<details><summary>テスト設定</summary><div style="display:flex;justify-content:center;align-items:center;gap:4px">見守りアイコン<button id="flat"><img src="flat.png" width="54" style="vertical-align:middle"> 2D</button><button id="sheep"><img src="sheep.png" width="54" style="vertical-align:middle"> 3D</button></div>大吉は10％。14回連続で出なければ次は必ず大吉！<br>コイン消費・本番への特典付与はありません。<br><button id="pity">次を15回目にする</button>　<button id="reset">最初から試す</button><br><span id="note" role="status"></span></details></footer></main>
-<dialog><img src="sample.png" alt="未年の大吉限定壁紙 サンプル"><button id="close">おみくじに戻る</button></dialog><script src="shrine.js"></script></body></html>
+<dialog><img src="sample.png" alt="未年の大吉限定壁紙 サンプル"><button id="close">おみくじに戻る</button></dialog><script src="swipe.js"></script></body></html>
