@@ -91,7 +91,7 @@ function shake(){
  mode('shaking','しゃかしゃか♪','どの棒が出るかな？','おみくじを引いています',true);
  if(!motion.matches)[.44,.57,.70,.84,1.01,1.45,1.61,1.78].forEach((d,i)=>chime(395+60*(i%2),d,.052,.095));
  later(()=>{mode('stick','おっ…！','もうすぐおみくじが届くよ。','おみくじを引いています',true);chime(849,0,.065,.35);
- later(()=>{mode('ready','おみくじが出たよ！','どんな一年になるかな？','おみくじを開きます',true);chime(1490,0,.04,.43);later(openPaper,1680)},1330)
+ later(()=>{mode('ready','おみくじが出たよ！','どんな一年になるかな？','おみくじを開きます',true);chime(1490,0,.04,.43);later(openPaper,2820)},2720)
  },2200)
 }
 function openPaper(){
