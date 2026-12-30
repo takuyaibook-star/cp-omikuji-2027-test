@@ -10,6 +10,9 @@ function roll(misses,rng=Math.random){
  const n=rng(),rank=misses===14||n<.1?0:n<.3?1:n<.6?2:n<.85?3:4;
  return {rank,misses:rank===0?0:misses+1,forced:misses===14,msg:1+Math.floor(rng()*3),song:Math.floor(rng()*songs.length)};
 }
+function showChance(rank,rng=Math.random){
+ return rank===0 || (rank===1 && rng()<.5);
+}
 const $=s=>document.querySelector(s),key='cp-omikuji-preview-2027-v1';
 let state={misses:0},busy=false;
 try{const s=JSON.parse(sessionStorage.getItem(key));if(s&&Number.isInteger(s.misses)&&s.misses>=0&&s.misses<=14&&(s.rank===undefined||(fortunes[s.rank]?.[s.msg]&&songs[s.song])))state=s}catch{}
@@ -90,13 +93,30 @@ function ring(){
 function shake(){
  mode('shaking','しゃかしゃか♪','どの棒が出るかな？','おみくじを引いています',true);
  if(!motion.matches)[.44,.57,.70,.84,1.01,1.45,1.61,1.78].forEach((d,i)=>chime(395+60*(i%2),d,.052,.095));
- later(()=>{mode('stick','おっ…！','もうすぐおみくじが届くよ。','おみくじを引いています',true);chime(849,0,.065,.35);
- later(()=>{mode('ready','おみくじが出たよ！','どんな一年になるかな？','おみくじを開きます',true);chime(1490,0,.04,.43);later(openPaper,2820)},2720)
+ later(()=>{
+  const result=roll(state.misses),chance=showChance(result.rank);
+  function revealStep(name,title,msg,button){
+   mode(name,title,msg,button,true);
+   if(chance){
+    card.classList.add('chance');
+    guide.textContent='大吉の予感…！';
+   }
+  }
+  revealStep('stick','おっ…！',chance?'金色の光が…！':'もうすぐおみくじが届くよ。','おみくじを引いています');
+  chime(849,0,.065,.35);
+  if(chance&&!motion.matches){chime(1698,.18,.028,1.4);chime(2547,.52,.016,1.25)}
+  later(()=>{
+   revealStep('ready','おみくじが出たよ！','どんな一年になるかな？','おみくじを開きます');
+   chime(1490,0,.04,.43);
+   later(()=>{
+    revealStep('opening','どんな一年になるかな？','　','開いています…');
+    openPaper(result);
+   },2100)
+  },2000)
  },2200)
 }
-function openPaper(){
- mode('opening','どんな一年になるかな？','　','開いています…',true);
- const s=roll(state.misses);later(()=>{phase='result';busy=false;paper.hidden=true;
+function openPaper(s){
+ later(()=>{phase='result';busy=false;paper.hidden=true;
  $('#pity').disabled=$('#reset').disabled=draw.disabled=false;display(s);card.classList.add('reveal');window.scrollTo(0,0);
  chime(1110,0,.05,.95);if(!s.rank){chime(1672,.09,.04,1.6);chime(2190,.18,.024,1.1)}
  },680)
