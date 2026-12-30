@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#fff9f3">
+<title>お正月のトップ画面｜カラパレ☆ドロップ 体験版</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff9f3;color:#7b485b;font:14px/1.55 system-ui,sans-serif;text-align:center}
+main{margin:auto;max-width:440px;padding-top:env(safe-area-inset-top);padding-bottom:max(12px,env(safe-area-inset-bottom))}
+figure{position:relative;margin:0;overflow:hidden;aspect-ratio:390/753}
+img{position:absolute;width:100%;top:0;left:0}
+input{position:absolute;width:1px;height:1px;opacity:0}
+#regular:checked~figure .sheep,#sheep:checked~figure .regular{display:none}
+figure a{position:absolute;top:25%;right:5%;width:28%;height:18%;border-radius:20px}
+section{margin:0 12px;padding:10px 4px;background:#ffe7ef;border-radius:18px}
+label{display:inline-block;cursor:pointer;border-radius:24px;background:white;font-weight:bold;min-width:42%;padding:10px 6px}
+#regular:checked~section [for=regular],#sheep:checked~section [for=sheep]{color:white;background:#df437e}
+#regular:focus-visible~section [for=regular],#sheep:focus-visible~section [for=sheep],a:focus-visible{outline:3px solid #9e3769}
+p{margin:8px 0 0;font-size:12px}
+</style>
+<main>
+<input type="radio" name="theme" id="regular" checked>
+<input type="radio" name="theme" id="sheep">
+<figure>
+<img class="regular" src="ny-home-390-844.png" alt="通常のカラくまちゃんと鳥居">
+<img class="sheep" src="ny-home-sheep.png" alt="お正月の見守りを選んだトップ画面">
+<a href="./?v=coins1" aria-label="カラパレ神社でおみくじを試す"></a>
+</figure>
+<section aria-label="見守りの表示切り替え">
+<label for="regular">いつもの見守り</label> <label for="sheep">お正月の見守り</label>
+<p>トップ画面の見本です。鳥居をタップすると<br>コインを使わずにおみくじを試せます。</p>
+</section>
+</main></html>
